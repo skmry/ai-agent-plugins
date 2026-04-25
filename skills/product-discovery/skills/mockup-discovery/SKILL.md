@@ -1,11 +1,13 @@
 ---
-name: idea-to-mockup
-description: '新規事業のアイデア段階から、漠然とした画面イメージや思いつきを「誰の・何の問題を・このモックアップで何を証明するか」として明確化していくエンドツーエンドガイド。対話形式（壁打ち→仮説合意→スコープ決定→スタック選定→ビルドリスト生成）で、アイデアを動くモックアップの計画まで一気に完走する。'
+name: mockup-discovery
+description: '新規事業のアイデア段階から、「誰の・何の問題を・このモックアップで何を証明するか」を対話形式で明確化し、仮説カード・スコープ・ビルドリストを生成するガイドスキル。モックアップの実装は build-mockup スキルが担う。'
 ---
 
-# idea-to-mockup
+# mockup-discovery
 
-新規事業の「なんとなくこういうものがあれば…」というアイデア段階から始め、対話を重ねながらアイデアを具体化し、**何を作るか**よりも**何を証明するか**を決めることで、動かすための最小限の計画を作るガイドスキル。
+新規事業の「なんとなくこういうものがあれば…」というアイデア段階から始め、対話を重ねながらアイデアを具体化し、**何を作るか**よりも**何を証明するか**を決めることで、モックアップ開発に必要な計画（仮説カード＋ビルドリスト）を作るガイドスキル。
+
+**このスキルはコードを生成しない。** 実際のモックアップ実装は完了後に `build-mockup` スキルで行う。
 
 PRD・Epic などのエンタープライズ文書は作らない。モックアップに必要な地図（仮説カード＋ビルドリスト）だけを作る。
 
@@ -287,7 +289,18 @@ Step 4 に進む。
 
 **目的:** 仮説を最速で証明できる技術スタックを決める。既存製品の技術スタックに縛られない。
 
-まず AskUserQuestion で確認する:
+**最初に環境制約を確認する（AskUserQuestion）:**
+
+> このモックアップを動かす環境に制約はありますか？
+>
+> a) 社内ネットワーク内・クラウドSaaSが使えない（オンプレ必須）  
+> b) 制約なし（外部SaaSを自由に使える）
+
+回答を `{env-constraint}` として記録する（後続の build-plan.md に記載する）。
+
+---
+
+次に AskUserQuestion でスタック選定方針を確認する:
 
 > 使う技術スタック（言語・ツール・フレームワーク）はすでに決まっていますか？
 >
@@ -298,7 +311,7 @@ Step 4 に進む。
 
 ### おまかせルート（a の場合）
 
-以下の2問を AskUserQuestion でひとつずつ確認する:
+以下の3問を AskUserQuestion でひとつずつ確認する:
 
 **質問A**
 
@@ -318,20 +331,40 @@ Step 4 に進む。
 > c) スマートフォンで使えることが必須  
 > d) バランスよく（偏りなし）
 
-回答の組み合わせをもとに推奨スタックを提示する:
+**質問C**
 
-| 技術経験 | 優先点 | 推奨スタック |
-|---------|-------|------------|
-| a/b | a | Lovable / bolt.new（AIコード生成）|
-| a/b | b | Streamlit + Python |
-| a/b | c | Bubble / Glide（ノーコード） |
-| c/d | a | Next.js + Supabase |
-| c/d | b | FastAPI + Next.js + PostgreSQL |
-| c/d | c | React Native（Expo）+ Supabase |
-| d | いずれも | チームの既存スキルに合わせる |
+> チームが普段よく使っている言語・フレームワークがあれば教えてください。  
+> （例: Python 中心・Ruby on Rails が得意・Go エンジニアがいる 等）  
+> なければ「特になし」で大丈夫です。
 
-> **AIコード生成ツールについて（技術経験 a/b・UI重視の場合）**  
-> Lovable・bolt.new・v0 などのツールはプロンプトだけで動くWebアプリを生成できる。コードを書かずに画面が作れるためモックアップの速度が最も速い。ただし複雑なカスタムロジックや外部API連携が多い場合は Next.js + Supabase の方が柔軟。
+**推奨ロジック（優先順）:**
+
+1. **質問C でチームスタックが明示された場合** → そのスタックを最優先で推奨する（以下のマトリクスは参考値に降格）
+2. **チームスタックなし** → 質問A・B の組み合わせとモックアップ速度・仮説検証のしやすさを加味して Claude が判断する
+
+**推奨スタックの参考マトリクス（チームスタックがない場合）:**
+
+| 技術経験 | 優先点 | SaaS可の推奨 | オンプレ必須の推奨 |
+|---------|-------|------------|-----------------|
+| a/b | a（UI重視） | Lovable / bolt.new | Next.js + PostgreSQL（Docker）|
+| a/b | b（データ処理） | Streamlit + Python | Streamlit + SQLite（ローカル）|
+| a/b | c（モバイル） | Bubble / Glide | React Native（Expo）+ SQLite |
+| c/d | a（UI重視） | Next.js + Supabase | Next.js + PostgreSQL（Docker）|
+| c/d | b（データ処理） | FastAPI + Next.js + PostgreSQL | FastAPI + PostgreSQL（Docker Compose）|
+| c/d | c（モバイル） | React Native（Expo）+ Supabase | React Native（Expo）+ SQLite |
+| d | いずれも | チームの既存スキルに合わせる | チームの既存スキル + Docker Compose |
+
+マトリクスに含まれないスタック（Remix, SvelteKit, Django, Rails, Hono 等）でも、チームスキルや仮説の性質に合う場合は積極的に推奨してよい。
+
+> **オンプレ必須の場合について**  
+> Supabase Cloud・Vercel・Railway 等の外部SaaSは使用しない。  
+> データベースは Docker Compose でローカル起動する PostgreSQL / SQLite を使用する。  
+> 認証が必要な場合は Auth.js またはセッション認証を使用する。
+
+> **AIコード生成ツール（Lovable・bolt.new・v0）について**  
+> SaaS制約なしかつ技術経験が低い場合（a/b）のみ選択肢に含める。  
+> これらは外部クラウドサービスのため、オンプレ必須の場合は提示しない。  
+> 社内ポリシーでIP情報を外部サービスに送信できない場合も対象外とする。
 
 ---
 
@@ -341,7 +374,8 @@ AskUserQuestion で確認する:
 
 > 使う予定のスタックを教えてください。
 
-回答を受けて、そのスタックで進む旨を確認する。
+回答を受けて、そのスタックで進む旨を確認する。  
+オンプレ必須の場合、指定スタックにSaaS依存がある場合は代替を提案する。
 
 ---
 
@@ -350,14 +384,13 @@ AskUserQuestion で確認する:
 
 スタックに合わせてデプロイ先も合わせて提示する（目安）:
 
-| スタック | 推奨デプロイ先 |
-|---------|--------------|
-| Lovable / bolt.new | ツール内蔵のホスティング（追加作業不要） |
-| Next.js + Supabase | Vercel（フロント）+ Supabase Cloud |
-| Streamlit + Python | Streamlit Cloud / Railway |
-| FastAPI + Next.js + PostgreSQL | Railway / Render |
-| React Native（Expo） | Expo Go（テスト）/ EAS Build |
-| Bubble / Glide | 各サービスのホスティング（追加作業不要） |
+| スタック | SaaS可のデプロイ先 | オンプレ必須のデプロイ先 |
+|---------|-----------------|----------------------|
+| Next.js + Supabase / PostgreSQL | Vercel + Supabase Cloud | Docker Compose ローカル起動 |
+| Streamlit + Python | Streamlit Cloud / Railway | ローカル起動（`streamlit run`）|
+| FastAPI + Next.js + PostgreSQL | Railway / Render | Docker Compose ローカル起動 |
+| React Native（Expo） | Expo Go / EAS Build | Expo Go（ローカル起動）|
+| Lovable / bolt.new | ツール内蔵（SaaS可のみ） | — |
 
 **MANDATORY: AskUserQuestion で確認する。**
 
@@ -399,6 +432,9 @@ AskUserQuestion で確認する:
 作成日: {YYYY-MM-DD}  
 仮説カード: [hypothesis.md](./hypothesis.md)
 
+## 環境制約
+- SaaS利用: {可 / 不可（オンプレ必須）}
+
 ## 技術スタック
 | 役割 | 技術 |
 |-----|------|
@@ -408,7 +444,7 @@ AskUserQuestion で確認する:
 ## デプロイ先
 | 環境 | サービス | URL（完成後に記入） |
 |------|---------|------------------|
-| モックアップ公開先 | {Vercel / Railway / Render 等} | — |
+| モックアップ公開先 | {Vercel / Railway / Docker Compose 等} | — |
 
 ## ビルドリスト（この順番で作る）
 
@@ -439,14 +475,14 @@ AskUserQuestion で確認する:
 すべてのステップが完了したら、以下をユーザーに提示する:
 
 ```
-【idea-to-mockup 完了】
+【mockup-discovery 完了】
 
 ■ 作成したドキュメント
 - 仮説カード + スコープ: docs/mockups/{project-name}/hypothesis.md
 - ビルドリスト:          docs/mockups/{project-name}/build-plan.md
 
 ■ 次のアクション
-1. ビルドリストの順番に沿って開発を始める
+1. モックアップを実際に作成する → `build-mockup` を使って
 2. フィードバックを受けたら「フェーズ4: 検証・改善」に進む（CLAUDE.md 参照）
 3. 技術的な課題を深掘りしたい場合は `create-technical-spike` を使う
 4. 本格開発・次のフィーチャーに進む場合は `breakdown-feature-prd` を使う

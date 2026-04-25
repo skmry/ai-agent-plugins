@@ -113,7 +113,7 @@ skills/project-planning/                       # Epic/Feature PRD, 実装計画
 ### 新規事業モックアップ開発
 
 ```
-skills/product-discovery/   # idea-to-mockup（壁打ち〜ビルドリストまで一気通貫）
+skills/product-discovery/   # mockup-discovery（壁打ち〜ビルドリスト）+ build-mockup（実装）
 skills/technical-spike/     # create-technical-spike（技術的な不確実性の調査）
 skills/project-planning/    # breakdown-feature-prd（次のイテレーション）
 ```

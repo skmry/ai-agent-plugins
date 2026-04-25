@@ -9,7 +9,8 @@
 
 | スキル名 | 目的 | 対象ユーザー |
 |---------|------|------------|
-| [`idea-to-mockup`](./skills/idea-to-mockup/SKILL.md) | 壁打ち→仮説合意→スコープ→スタック→ビルドリストを一気通貫でガイドする | 非技術者・事業担当者・技術者 |
+| [`mockup-discovery`](./skills/mockup-discovery/SKILL.md) | 壁打ち→仮説合意→スコープ→スタック→ビルドリストを一気通貫でガイドする（計画フェーズ） | 非技術者・事業担当者・技術者 |
+| [`build-mockup`](./skills/build-mockup/SKILL.md) | `mockup-discovery` の出力をもとにモックアップを実際に実装する（実装フェーズ） | 技術者・Claude と一緒に実装する人 |
 
 ---
 
@@ -19,20 +20,20 @@ CLAUDE.md に定義された4フェーズとの対応:
 
 ```
 【フェーズ1: 要件具体化】
-  ↓ idea-to-mockup (Step 1〜3)
+  ↓ mockup-discovery (Step 1〜3)
   ・壁打ちでアイデアを構造化
   ・「何を証明するか」という仮説を1文で合意
   ・仮説から逆算してスコープを決定（作る / 作らない / 後で決める）
 
 【フェーズ2: 技術検証】
-  ↓ idea-to-mockup (Step 4)
-  ・スタック選定と同時に技術リスクを確認
+  ↓ mockup-discovery (Step 4)
+  ・SaaS制約・チームスキルを確認してスタック選定
   ・重大なリスクがある場合のみ → create-technical-spike
 
 【フェーズ3: モックアップ開発】
-  ↓ idea-to-mockup (Step 5)
+  ↓ mockup-discovery (Step 5) → build-mockup
   ・仮説検証に必要な順番でビルドリストを生成
-  ・フェーズ分割なし・マイルストーンなしのシンプルなチェックリスト
+  ・build-mockup がビルドリストを読み込んでスキャフォールド・実装を実行
 
 【フェーズ4: 検証・改善】（このスキル集のスコープ外）
   ・フィードバック収集 → 次のイテレーション判断
@@ -47,14 +48,19 @@ CLAUDE.md に定義された4フェーズとの対応:
 ### 基本フロー
 
 ```
-1. Claude Code（またはGitHub Copilot）を開く
-2. 「idea-to-mockup を使って」と入力する
-3. 既存資料があれば Step 0 で共有する（任意）
+【計画フェーズ: mockup-discovery】
+1. Claude Code を開き「mockup-discovery を使って」と入力する
+2. 既存資料があれば Step 0 で共有する（任意）
    ├─ チャットに直接貼り付け（短いブリーフ・メモ）
    └─ ファイルパスを指定（長い文書・調査レポート）
-4. Claude が Q&A を始めるので、未回答の項目だけ答えていく
-5. 各ステップで「OK」または修正コメントを返す
-6. 最終的に2つのドキュメントが生成される
+3. Claude が Q&A を始めるので、未回答の項目だけ答えていく
+4. 各ステップで「OK」または修正コメントを返す
+5. hypothesis.md と build-plan.md が生成される
+
+【実装フェーズ: build-mockup】
+6. 「build-mockup を使って」と入力する
+7. プロジェクト名を伝える
+8. Claude がスキャフォールドとビルドリスト実装を実行する
 ```
 
 ### 出力されるドキュメント
@@ -76,6 +82,8 @@ CLAUDE.md に定義された4フェーズとの対応:
 | モックアップ検証後、次のフィーチャーを正式に定義する | `breakdown-feature-prd` |
 | 本格開発（既存製品への組み込み）の実装計画が必要 | `breakdown-feature-implementation` |
 | 正式なEpic PRDが必要（ステークホルダー向け） | `breakdown-epic-pm` |
+| 仮説確定後に画面設計が必要（コーダーと設計者が分かれている場合など） | Claude for Design（`hypothesis.md` をブリーフとして渡す） |
+| デザインが先行していて仮説・スコープを言語化したい | `mockup-discovery`（Step 0 にデザイン成果物を渡す） |
 
 ---
 
