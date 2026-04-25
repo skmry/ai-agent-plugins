@@ -10,7 +10,7 @@
 | スキル名 | 目的 | 対象ユーザー |
 |---------|------|------------|
 | [`mockup-discovery`](./skills/mockup-discovery/SKILL.md) | 壁打ち→仮説合意→スコープ→スタック→ビルドリストを一気通貫でガイドする（計画フェーズ） | 非技術者・事業担当者・技術者 |
-| [`build-mockup`](./skills/build-mockup/SKILL.md) | `mockup-discovery` の出力をもとにモックアップを実際に実装する（実装フェーズ） | 技術者・Claude と一緒に実装する人 |
+| [`build-mockup`](./skills/build-mockup/SKILL.md) | `mockup-discovery` の出力をもとにモックアップを実際に実装する（実装フェーズ・コードスタック用） | 技術者・Claude と一緒に実装する人 |
 
 ---
 
@@ -59,8 +59,8 @@ CLAUDE.md に定義された4フェーズとの対応:
 
 【実装フェーズ: build-mockup】
 6. 「build-mockup を使って」と入力する
+    → Claude がスキャフォールドとビルドリスト実装を実行する
 7. プロジェクト名を伝える
-8. Claude がスキャフォールドとビルドリスト実装を実行する
 ```
 
 ### 出力されるドキュメント
@@ -69,6 +69,7 @@ CLAUDE.md に定義された4フェーズとの対応:
 |------------|------|------|
 | 仮説カード | `docs/mockups/{project-name}/hypothesis.md` | 仮説・スコープ（作る/作らない/後で決める） |
 | ビルドリスト | `docs/mockups/{project-name}/build-plan.md` | 技術スタック・実装チェックリスト |
+| AIツールプロンプト | `docs/mockups/{project-name}/ai-tool-prompt.md` | Lovable / bolt.new / v0 向けプロンプト（mockup-prompt-gen 使用時のみ） |
 
 ---
 

@@ -187,29 +187,6 @@ Q2: モックアップで最も優先したいことは？
 
 ---
 
-### スタック選定の参考（どちらのルートでも）
-
-| 用途・状況 | 推奨スタック | 特徴 |
-|----------|------------|------|
-| UI重視・コードを書きたくない | Lovable / bolt.new / v0 | プロンプトだけでWebアプリを生成。最速でデモが作れる |
-| WebアプリでUI重視・カスタマイズ必要 | Next.js + Supabase | 認証・DBが即時使用可能。柔軟性が高い |
-| データ処理・分析・集計が中心 | Streamlit + Python | データ可視化が速い |
-| API連携が複雑・バックエンド重視 | FastAPI + Next.js + PostgreSQL | APIの柔軟性が高い |
-| スマートフォンアプリ | React Native（Expo）+ Supabase | Web知識を流用できる |
-| ノーコードで自分で触りたい | Bubble / Glide / Retool | プログラミング不要 |
-| 社内ツール・管理画面 | Retool / AppSmith | 管理画面の構築が速い |
-
-**既存製品（Java/Python + TypeScript）の技術スタックに縛られる必要はありません。**  
-モックアップの目的は「速さ」と「フィードバックを受けられること」です。
-
-**技術スパイクを使うべき判断基準:**
-- 使ったことのない外部API・サービスが必須で、使えるかどうか不明
-- リアルタイム処理・大量データ・複雑な権限管理が仮説検証に直結する
-- スタックの選択肢が複数あり、選択次第で開発コストが大きく変わる
-
-```
-スパイクが必要な場合: 「create-technical-spike を使って」
-```
 
 ---
 
@@ -319,7 +296,7 @@ Step 0 で資料を共有してください。Claude が内容を読み取り、
 | 状況 | 使うスキル |
 |-----|----------|
 | フェーズ1〜3の計画（仮説・スコープ・ビルドリスト）を作る | `mockup-discovery` |
-| ビルドリストをもとにモックアップを実装する | `build-mockup` |
+| ビルドリストをもとにモックアップを実装する（コードスタック） | `build-mockup` |
 | 技術的な課題を深掘りしたい | `create-technical-spike` |
 | 次のイテレーションのフィーチャーを正式に定義する | `breakdown-feature-prd` |
 | 本格開発（既存製品への組み込み）の実装計画が必要 | `breakdown-feature-implementation` |
@@ -334,8 +311,8 @@ Step 0 で資料を共有してください。Claude が内容を読み取り、
 
 ```
 docs/mockups/{project-name}/
-├── hypothesis.md    # 仮説カード + スコープ（フェーズ1）
-└── build-plan.md    # ビルドリスト（フェーズ3）
+├── hypothesis.md      # 仮説カード + スコープ（フェーズ1）
+└── build-plan.md      # ビルドリスト（フェーズ3）
 
 docs/ways-of-work/
 └── idp-candidates.md    # IDP化候補の記録（複数プロジェクト共通）
@@ -386,52 +363,3 @@ Claude for Design の成果物（ワイヤーフレーム・仕様書）
 | デザインが先行している | Claude for Design の成果物を Step 0 に渡す |
 | Lovable / bolt.new 等でUI自動生成する | デザインフェーズ不要、product-discovery のみで完結 |
 
----
-
-## 付録: MCP セットアップ
-
-### Playwright MCP（競合・参考サービスの画面探索）
-
-`mockup-discovery` の Step 2.5 で競合サービスの画面を探索する際に使用します。設定しておくと、壁打ちで出てきた代替サービスの実際の UX を見てからスコープを決められます。**設定しなくても Step 2.5 はスキップして進めます。**
-
-#### 前提条件
-
-- Node.js（v18 以上）がインストールされていること
-- Claude Code CLI または Desktop アプリを使用していること
-
-#### セットアップ手順
-
-**方法 A: Claude Code CLI で追加（推奨）**
-
-```bash
-claude mcp add playwright npx @playwright/mcp@latest
-```
-
-**方法 B: 設定ファイルに直接記述**
-
-プロジェクトの `.claude/settings.json`（プロジェクト限定）または `~/.claude/settings.json`（全プロジェクト共通）に追記する:
-
-```json
-{
-  "mcpServers": {
-    "playwright": {
-      "command": "npx",
-      "args": ["@playwright/mcp@latest"]
-    }
-  }
-}
-```
-
-#### 動作確認
-
-設定後、Claude Code を再起動して以下を入力:
-
-```
-Playwright MCP を使って https://example.com を開いてください
-```
-
-画面情報が返ってくれば設定完了。
-
-#### 使わない場合の動作
-
-Playwright MCP が設定されていない場合、`mockup-discovery` の Step 2.5 は自動的にスキップされます。スキルの他のステップには影響しません。

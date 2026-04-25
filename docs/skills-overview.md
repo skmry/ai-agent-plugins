@@ -118,9 +118,9 @@
 | スキル名 | 説明 |
 |---------|------|
 | `mockup-discovery` | アイデア段階から壁打ち→仮説合意→スコープ→スタック選定→ビルドリスト生成を AskUserQuestion で完走する（計画フェーズ）。コードは生成しない |
-| `build-mockup` | `mockup-discovery` が生成した `build-plan.md` を読み込み、スタックに応じてスキャフォールド・実装を実行する（実装フェーズ） |
+| `build-mockup` | `mockup-discovery` が生成した `build-plan.md` を読み込み、コードスタックをスキャフォールドしてビルドリスト順に実装する（実装フェーズ・コードスタック専用） |
 
-> フェーズ1〜3の計画: `mockup-discovery` → 実装: `build-mockup`
+> フェーズ1〜3の計画: `mockup-discovery` → 実装: `build-mockup`（コードスタック）
 
 ### このプロジェクトでは使用しないカテゴリ
 
@@ -156,7 +156,7 @@
 | `context-map` | 既存製品開発 | 変更影響マッピング |
 | `refactor-plan` | 既存製品開発 | リファクタリング計画 |
 | `mockup-discovery` | 新規事業創出 | アイデア段階から仮説・スコープ・ビルドリストまで（計画フェーズ） |
-| `build-mockup` | 新規事業創出 | ビルドリストをもとにモックアップを実装（実装フェーズ） |
+| `build-mockup` | 新規事業創出 | ビルドリストをもとにモックアップを実装（実装フェーズ・コードスタック） |
 | `breakdown-epic-pm` | 新規事業創出 | Epic PRD（技術者・PM向け個別利用） |
 | `breakdown-epic-arch` | 新規事業創出 | Epic技術設計 |
 | `breakdown-feature-prd` | 新規事業創出 | フィーチャーPRD（個別利用） |
