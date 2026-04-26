@@ -69,7 +69,6 @@ CLAUDE.md に定義された4フェーズとの対応:
 |------------|------|------|
 | 仮説カード | `docs/mockups/{project-name}/hypothesis.md` | 仮説・スコープ（作る/作らない/後で決める） |
 | ビルドリスト | `docs/mockups/{project-name}/build-plan.md` | 技術スタック・実装チェックリスト |
-| AIツールプロンプト | `docs/mockups/{project-name}/ai-tool-prompt.md` | Lovable / bolt.new / v0 向けプロンプト（mockup-prompt-gen 使用時のみ） |
 
 ---
 

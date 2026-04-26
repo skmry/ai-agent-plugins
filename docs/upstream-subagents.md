@@ -1,7 +1,7 @@
 # upstream サブエージェントカタログ
 
 > サブエージェントはスキル（SKILL.md）とは異なる形式です。独立したコンテキストで動作する専門エージェントとして定義されます。  
-> 管理方針: このリポジトリではファイルを管理しない。プロジェクトに導入する際は upstream から直接取得する。
+> 管理方針は [`docs/skills-overview.md`](skills-overview.md) を参照。フロー別の使いどころは [`docs/new-business-flow.md`](new-business-flow.md) を参照。
 
 ---
 

@@ -41,6 +41,8 @@ cp ai-harness/harness-templates/claude/CLAUDE-light.md your-project/CLAUDE.md
 
 ### 3. 使いたいスキルをプロジェクトへ配置
 
+SKILL.md は [Agent Skills 仕様](https://agentskills.io/specification) 準拠のオープンスタンダード。`.claude/skills/` に配置したスキルは GitHub Copilot・Cursor 等でも利用できる。
+
 スキルには2種類の取得元がある:
 
 **A. このリポジトリのスキル（product-discovery）**
@@ -100,47 +102,23 @@ cp ai-harness/harness-templates/copilot/copilot-instructions-full.md your-projec
 
 コピーした `.github/copilot-instructions.md` を開き、技術スタック・フレームワークのバージョン等をプロジェクトに合わせて修正する。
 
-### 3. 動作確認
+### 3. スキルについて
 
-VS Code で GitHub Copilot Chat を開き、プロジェクト固有の指示が反映されていることを確認する。
+SKILL.md は [Agent Skills 仕様](https://agentskills.io/specification) 準拠のオープンスタンダードで、GitHub Copilot、Claude Code、Cursor、Gemini CLI 等 30+ ツールが対応している。
+
+GitHub Copilot は `.github/skills/`・`.claude/skills/` の両方を参照するため、Claude Code 向けに配置したスキルはそのまま Copilot でも使える。Copilot 専用に配置したい場合は `.github/skills/` を使う。
+
+スキルの選び方・取得先は [`docs/upstream-skills.md`](upstream-skills.md) を参照。
+
+### 4. 動作確認
+
+VS Code で GitHub Copilot Chat を開き、プロジェクト固有の指示とスキルが反映されていることを確認する。
 
 ---
 
-## 推奨スキルセット（用途別）
+## フローとスキルの選び方
 
-### 新規事業モックアップ開発
-
-```
-# このリポジトリから
-skills/product-discovery/       # mockup-discovery・build-mockup・mockup-prompt-gen
-
-# upstream（awesome-copilot）から必要に応じて
-create-technical-spike          # 技術的不確実性の調査
-breakdown-feature-prd           # 次のイテレーション定義
-
-# upstream（Tech Leads Club）から必要に応じて
-the-fool                        # 仮説への反証・プレモータム
-positioning-icp                 # ICP・ポジショニング定義
-tlc-spec-driven                 # 本格開発移行後の実装管理
-```
-
-### 既存製品開発（汎用）
-
-```
-# upstream（awesome-copilot）から
-context-map                     # 変更前の影響範囲マッピング
-refactor-plan                   # リファクタリング計画
-what-context-needed             # 必要コンテキストの特定
-doublecheck                     # AI出力の品質検証
-create-implementation-plan      # AI向け実装計画
-
-# upstream（Tech Leads Club）から
-create-adr                      # アーキテクチャ決定記録
-create-technical-design-doc     # 技術設計ドキュメント
-gh-address-comments             # PRコメント対応
-gh-fix-ci                       # CI修正
-mermaid-studio                  # アーキテクチャ図作成
-```
+フェーズ別のスキル選択は [`docs/new-business-flow.md`](new-business-flow.md) を参照。
 
 ---
 

@@ -13,6 +13,5 @@ upstream（awesome-copilot）から持ってくるスキルは [`docs/upstream-s
 |-------|------|
 | [`mockup-discovery`](./product-discovery/skills/mockup-discovery/SKILL.md) | 壁打ち→仮説合意→スコープ→スタック→ビルドリストを生成（計画フェーズ） |
 | [`build-mockup`](./product-discovery/skills/build-mockup/SKILL.md) | ビルドリストをもとにコードスタックでモックアップを実装（実装フェーズ） |
-| [`mockup-prompt-gen`](./product-discovery/skills/mockup-prompt-gen/SKILL.md) | Lovable / bolt.new / v0 向けプロンプトを生成（AIツールスタック専用） |
 
 詳細は [`product-discovery/README.md`](./product-discovery/README.md) を参照。

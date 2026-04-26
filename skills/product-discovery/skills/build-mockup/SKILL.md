@@ -1,6 +1,6 @@
 ---
 name: build-mockup
-description: 'mockup-discovery が生成した build-plan.md と hypothesis.md を読み込み、コードスタックをスキャフォールドしてビルドリスト順に実装するスキル。AIコード生成ツール（Lovable等）の場合は mockup-prompt-gen を使う。'
+description: 'mockup-discovery が生成した build-plan.md と hypothesis.md を読み込み、コードスタックをスキャフォールドしてビルドリスト順に実装するスキル。'
 ---
 
 # build-mockup
@@ -12,11 +12,7 @@ description: 'mockup-discovery が生成した build-plan.md と hypothesis.md �
 3. 以下の判定ロジックで実行ルートを確定する:
 
 ```
-スタック = Lovable / bolt.new / v0 の場合:
-  → このスキルではなく `mockup-prompt-gen` を使う旨を伝えて終了する
-
-上記以外（コードスタック・大多数）:
-  → Category B（コードスタック実装）へ進む
+→ Category B（コードスタック実装）へ進む
 ```
 
 ---

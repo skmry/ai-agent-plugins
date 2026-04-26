@@ -1,7 +1,7 @@
 # upstream スキルカタログ
 
-> 管理方針: このリポジトリではスキルファイルを管理しない。プロジェクトに導入する際は upstream から直接取得する。  
-> 新しいソースを追加する場合は「参照元リポジトリ」テーブルに行を追記し、スキルを「全スキル一覧」に追加する。
+> 管理方針は [`docs/skills-overview.md`](skills-overview.md) を参照。  
+> フロー別の使いどころは [`docs/new-business-flow.md`](new-business-flow.md) を参照。
 
 ---
 
@@ -13,54 +13,6 @@
 | `TLC` | [tech-leads-club/agent-skills](https://github.com/tech-leads-club/agent-skills) | [skills-catalog/](https://github.com/tech-leads-club/agent-skills/tree/main/packages/skills-catalog/skills) | Tech Leads Club 製。MCP サーバーあり（事前インストール不要でオンデマンド利用可） |
 
 ---
-
-## product-discovery フロー別ガイド
-
-`mockup-discovery` → `build-mockup` のフロー前後で使えるスキルをフェーズごとに示す。  
-スキルファイルの取得先は「全スキル一覧」のソース列を参照。
-
-### フェーズ1〜3 の補助（mockup-discovery 中）
-
-| スキル | ソース | 使うタイミング |
-|-------|-------|--------------|
-| `what-context-needed` | `AC` | 既存コードベースに対してモックアップを作る前に、確認すべきファイルを整理したい |
-| `create-technical-spike` | `AC` | Step 4 で技術的リスクが見つかり、着手前に深掘りが必要な場合 |
-| `the-fool` | `TLC` | 仮説・計画・決定に反証・プレモータムをかけたい（仮説合意前の壁打ちに有効） |
-| `positioning-icp` | `TLC` | ICP・ポジショニング・PMF を定義・検証したい（ターゲットユーザー深掘り） |
-
-### フェーズ4以降（モックアップ検証後）
-
-| スキル | ソース | 使うタイミング |
-|-------|-------|--------------|
-| `breakdown-feature-prd` | `AC` | フィードバックを受けて次のフィーチャーを正式に定義する |
-| `breakdown-feature-implementation` | `AC` | 既存製品へ組み込む実装計画が必要 |
-| `breakdown-epic-pm` | `AC` | ステークホルダー向けの正式な Epic PRD が必要 |
-| `breakdown-epic-arch` | `AC` | 技術アーキテクチャを詳細に設計する |
-| `create-implementation-plan` | `AC` | AI 実行向けの精密な実装計画を作る |
-| `create-github-issues-feature-from-implementation-plan` | `AC` | 実装計画から GitHub Issues を自動生成する |
-| `create-adr` | `TLC` | アーキテクチャ決定（なぜこの設計にしたか）を ADR として記録する |
-| `create-rfc` | `TLC` | 大きな変更・提案をステークホルダーに示す RFC を作成する |
-| `create-technical-design-doc` | `TLC` | 実装前に技術設計ドキュメント（TDD）を対話形式で作成する |
-| `tlc-spec-driven` | `TLC` | Specify→Design→Tasks→Execute の4フェーズで本格開発を進める |
-| `multi-platform-launch` | `TLC` | Product Hunt・ウェイトリスト・マルチチャネルのローンチ戦略を立てる |
-
-### 実装フェーズ全般（build-mockup 中・本格開発移行後）
-
-| スキル | ソース | 使うタイミング |
-|-------|-------|--------------|
-| `context-map` | `AC` | 変更前にファイル影響範囲とリスクを把握したい |
-| `refactor-plan` | `AC` | 既存コードのリファクタリング計画が必要 |
-| `structured-autonomy-plan` | `AC` | 複数ファイルにまたがる実装をサブエージェントに委譲して進めたい |
-| `structured-autonomy-implement` | `AC` | 計画ファイルに従って自律的に実装を進めたい |
-| `doublecheck` | `AC` | AI が生成したコードや文書の品質を検証したい |
-| `codenavi` | `TLC` | 未知のコードベースを探索し、.notebook/ に知識を蓄積しながら実装する |
-| `docs-writer` | `TLC` | README・ガイド・ドキュメントを一貫したトーンで作成・編集する |
-| `gh-address-comments` | `TLC` | 現在ブランチの PR レビューコメントを gh CLI 経由で対応する |
-| `gh-fix-ci` | `TLC` | 失敗している GitHub Actions を調査・修正する |
-| `mermaid-studio` | `TLC` | アーキテクチャ図・ER図・シーケンス図等を Mermaid で生成する |
-| `skill-architect` | `TLC` | 新しい SKILL.md を設計・作成したい（このリポジトリ自体の開発に有用） |
-
-> 言語・フレームワーク・DB 固有のスキル（java-springboot・postgresql-code-review 等）は「全スキル一覧」を参照。
 
 ---
 
@@ -140,6 +92,14 @@
 ---
 
 ## TLC スキル一覧
+
+### アーキテクチャ分析
+
+| スキル | 用途 | upstream リンク |
+|-------|------|----------------|
+| `component-common-domain-detection` | 複数コンポーネント間の重複ビジネスロジックを検出・統合候補を提案（IDP化候補の特定に有効） | [(architecture)/component-common-domain-detection](https://github.com/tech-leads-club/agent-skills/tree/main/packages/skills-catalog/skills/(architecture)/component-common-domain-detection) |
+| `domain-analysis` | ドメイン境界の分析・整理 | [(architecture)/domain-analysis](https://github.com/tech-leads-club/agent-skills/tree/main/packages/skills-catalog/skills/(architecture)/domain-analysis) |
+| `decomposition-planning-roadmap` | 統合・分離のロードマップ作成 | [(architecture)/decomposition-planning-roadmap](https://github.com/tech-leads-club/agent-skills/tree/main/packages/skills-catalog/skills/(architecture)/decomposition-planning-roadmap) |
 
 ### ドキュメント作成
 
