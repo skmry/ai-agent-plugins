@@ -11,6 +11,8 @@
 |---------|-----------|-----------|------|
 | `AC` | [github/awesome-copilot](https://github.com/github/awesome-copilot) | [skills/](https://github.com/github/awesome-copilot/tree/main/skills) | GitHub 公式スキル集（Claude Code・Copilot 両対応） |
 | `TLC` | [tech-leads-club/agent-skills](https://github.com/tech-leads-club/agent-skills) | [skills-catalog/](https://github.com/tech-leads-club/agent-skills/tree/main/packages/skills-catalog/skills) | Tech Leads Club 製。MCP サーバーあり（事前インストール不要でオンデマンド利用可） |
+| `AN` | [anthropics/skills](https://github.com/anthropics/skills) | [skills/](https://github.com/anthropics/skills) | Anthropic 公式スキル集。クリエイティブ・技術・エンタープライズ系を含む |
+| `VA-S` | [VoltAgent/awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills) | [skills/](https://github.com/VoltAgent/awesome-agent-skills) | 1,100+ スキル。Claude / Codex / Gemini CLI / Cursor 対応。コミュニティ製 |
 
 ---
 

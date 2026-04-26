@@ -16,6 +16,14 @@
 
 ---
 
+## 発見ツール
+
+スキル・サブエージェント・フック・コマンド・プラグインを横断的に探したい場合:
+
+- **[hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code)** — Claude Code の全リソースを網羅するキュレーションリスト（1,145+ コミット、活発に更新）
+
+---
+
 ## 参照元リポジトリ
 
 | ソースID | リポジトリ | 備考 |

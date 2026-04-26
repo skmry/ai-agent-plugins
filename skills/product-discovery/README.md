@@ -11,6 +11,7 @@
 |---------|------|------------|
 | [`mockup-discovery`](./skills/mockup-discovery/SKILL.md) | 壁打ち→仮説合意→スコープ→スタック→ビルドリストを一気通貫でガイドする（計画フェーズ） | 非技術者・事業担当者・技術者 |
 | [`build-mockup`](./skills/build-mockup/SKILL.md) | `mockup-discovery` の出力をもとにモックアップを実際に実装する（実装フェーズ・コードスタック用） | 技術者・Claude と一緒に実装する人 |
+| [`user-interview-designer`](./skills/user-interview-designer/SKILL.md) | hypothesis.md の仮説をもとにインタビュースクリプトを設計し、収集したフィードバックを分析する（検証フェーズ） | 事業担当者・ユーザーリサーチャー |
 
 ---
 
@@ -35,10 +36,14 @@ CLAUDE.md に定義された4フェーズとの対応:
   ・仮説検証に必要な順番でビルドリストを生成
   ・build-mockup がビルドリストを読み込んでスキャフォールド・実装を実行
 
-【フェーズ4: 検証・改善】（このスキル集のスコープ外）
-  ・フィードバック収集 → 次のイテレーション判断
-  ・次の機能 → breakdown-feature-prd
-  ・共通化候補の記録 → IDP候補メモ
+【フェーズ4: 検証・改善】
+  ↓ user-interview-designer（フェーズA）
+  ・hypothesis.md を読み込んでインタビュースクリプトを設計
+  ・interview-script.md を出力
+
+  ↓ user-interview-designer（フェーズB・インタビュー後）
+  ・フィードバックを仮説の成功判断基準に照らして分析
+  ・次のアクション（製品化 / 仮説修正 / ピボット）を提案
 ```
 
 ---
@@ -69,6 +74,8 @@ CLAUDE.md に定義された4フェーズとの対応:
 |------------|------|------|
 | 仮説カード | `docs/mockups/{project-name}/hypothesis.md` | 仮説・スコープ（作る/作らない/後で決める） |
 | ビルドリスト | `docs/mockups/{project-name}/build-plan.md` | 技術スタック・実装チェックリスト |
+| インタビュースクリプト | `docs/mockups/{project-name}/interview-script.md` | 仮説検証用の質問一覧・インタビュアー注意事項 |
+| インタビュー分析 | `docs/mockups/{project-name}/interview-analysis.md` | 成功判断基準への合否・次のアクション |
 
 ---
 

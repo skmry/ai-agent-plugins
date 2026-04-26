@@ -74,7 +74,23 @@ mkdir -p your-project/.claude/skills/context-engineering/skills/context-map
 # { "mcpServers": { "agent-skills": { "command": "npx", "args": ["@tech-leads-club/agent-skills-mcp"] } } }
 ```
 
-### 4. 動作確認
+### 4. サブエージェントをプロジェクトへ配置（任意）
+
+サブエージェントはスキルとは異なり、独立したコンテキストで動く専門エージェント。`.claude/agents/` に配置する。
+
+**A. このリポジトリのサブエージェント**
+
+```bash
+mkdir -p your-project/.claude/agents
+# 例: tech-spec-scout（技術仕様調査エージェント）を配置
+cp ai-harness/agents/development/tech-spec-scout.md your-project/.claude/agents/
+```
+
+**B. upstream サブエージェント**
+
+[`docs/upstream-subagents.md`](upstream-subagents.md) でエージェントを選び、upstream から直接取得する。
+
+### 5. 動作確認
 
 Claude Code を起動してプロジェクトを開き、スキルが使えることを確認する:
 
